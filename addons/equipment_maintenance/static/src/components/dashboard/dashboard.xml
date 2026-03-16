@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="equipment_maintenance.DashboardMain">
+        <div class="o_action_manager p-4">
+            <div class="row">
+                <div class="col-md-4">
+                    <div class="card bg-primary text-white mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Усього обладнання</h5>
+                            <h2 class="card-text"><t t-esc="stats.total_equip"/></h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-warning text-dark mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Відкриті заявки</h5>
+                            <h2 class="card-text"><t t-esc="stats.open_requests"/></h2>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card bg-danger text-white mb-3">
+                        <div class="card-body">
+                            <h5 class="card-title">Прострочено</h5>
+                            <h2 class="card-text"><t t-esc="stats.overdue_requests"/></h2>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

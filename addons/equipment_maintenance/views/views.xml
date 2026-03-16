@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_equipment" model="ir.actions.act_window">
+        <field name="name">Обладнання</field>
+        <field name="res_model">equipment.equipment</field>
+        <field name="view_mode">list,kanban,form</field>
+    </record>
+
+    <record id="action_maintenance_request" model="ir.actions.act_window">
+        <field name="name">Заявки</field>
+        <field name="res_model">maintenance.request</field>
+        <field name="view_mode">list,kanban,form,pivot</field>
+    </record>
+
+    <record id="action_maintenance_report" model="ir.actions.act_window">
+        <field name="name">Аналітика</field>
+        <field name="res_model">maintenance.report</field>
+        <field name="view_mode">pivot,graph</field>
+    </record>
+
+    <record id="action_maintenance_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard</field>
+        <field name="tag">maintenance_dashboard_action</field>
+    </record>
+
+    <menuitem id="menu_maintenance_root" name="Maintenance" sequence="10"/>
+    
+    <menuitem id="menu_dashboard" name="Дашборд" parent="menu_maintenance_root" action="action_maintenance_dashboard" sequence="1"/>
+    <menuitem id="menu_equipment" name="Обладнання" parent="menu_maintenance_root" action="action_equipment" sequence="10"/>
+    <menuitem id="menu_requests" name="Заявки" parent="menu_maintenance_root" action="action_maintenance_request" sequence="20"/>
+    <menuitem id="menu_analytics" name="Аналітика" parent="menu_maintenance_root" action="action_maintenance_report" sequence="30"/>
+
+    <record id="view_equipment_list" model="ir.ui.view">
+        <field name="name">equipment.equipment.list</field>
+        <field name="model">equipment.equipment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="serial_number"/>
+                <field name="category_id"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_equipment_form" model="ir.ui.view">
+        <field name="name">equipment.equipment.form</field>
+        <field name="model">equipment.equipment</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <field name="state" widget="statusbar" clickable="1"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="serial_number"/>
+                        <field name="category_id"/>
+                        <field name="responsible_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_maintenance_request_list" model="ir.ui.view">
+        <field name="name">maintenance.request.list</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <list decoration-info="state == 'draft'" decoration-success="state == 'done'">
+                <field name="name"/>
+                <field name="equipment_id"/>
+                <field name="date_planned"/>
+                <field name="priority" widget="priority"/>
+                <field name="state" widget="badge"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_maintenance_request_form" model="ir.ui.view">
+        <field name="name">maintenance.request.form</field>
+        <field name="model">maintenance.request</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_done" string="Виконано" type="object" class="oe_highlight" invisible="state == 'done'"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,in_progress,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="equipment_id"/>
+                            <field name="responsible_id"/>
+                        </group>
+                        <group>
+                            <field name="date_planned"/>
+                            <field name="priority" widget="priority"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Опис">
+                            <field name="description" placeholder="Опишіть проблему тут..."/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+</odoo>
